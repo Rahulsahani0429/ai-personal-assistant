@@ -1,9 +1,10 @@
 import express from "express";
-
+import assistantRoutes from "./routes/assistant.routes.js";
 const app = express();
 
 // Middleware
 app.use(express.json());
+app.use("/api/assistant", assistantRoutes);
 
 // Health Check API
 app.get("/api/health", (req, res) => {
